@@ -1,11 +1,52 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import ProductCard from '../components/ProductCard.astro';
+import { productos } from '../data/productos.js';
 ---
 
 <Layout>
-	<Welcome />
+	<main class="contenedor">
+    <h1>Nuestros Productos</h1>
+
+    <section class="grid-productos">
+      {productos.map((item) => (
+        <ProductCard 
+          categoria={item.categoria}
+          nombre={item.nombre}
+          descripcion={item.descripcion}
+          precio={item.precio}
+          imagen={item.imagen}
+          fondo={item.fondo}
+        />
+      ))}
+    </section>
+  </main>
+</Layout>
+
+<style>
+  .contenedor {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 20px;
+  }
+
+  h1 {
+    color: #333;
+    margin-bottom: 25px;
+  }
+
+  .grid-productos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  /* Para que en celular se vea de 1 columna */
+  @media (max-width: 768px) {
+    .grid-productos {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
 </Layout>

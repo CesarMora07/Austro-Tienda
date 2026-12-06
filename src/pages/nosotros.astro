@@ -1,0 +1,70 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Beneficio from '../components/Beneficio.astro';
+---
+
+<Layout>
+  <main class="nosotros-contenedor">
+    <section class="intro">
+      <h1>Sobre Austro Tienda</h1>
+      <p>
+        Nacimos en Cuenca con el propósito de conectar el talento de los artesanos 
+        del austro ecuatoriano directamente con tu hogar, preservando técnicas ancestrales.
+      </p>
+    </section>
+
+    <section class="lista-beneficios">
+      <Beneficio 
+        icono="🧶" 
+        titulo="100% Hecho a Mano" 
+        texto="Cada pieza es elaborada artesanalmente en talleres locales de Cuenca, Gualaceo y Chordeleg." 
+      />
+      <Beneficio 
+        icono="🚚" 
+        titulo="Envíos a Nivel Nacional" 
+        texto="Empacamos cada artesanía con máximo cuidado para que llegue segura a todo el Ecuador." 
+      />
+      <Beneficio 
+        icono="🤝" 
+        titulo="Comercio Justo" 
+        texto="Apoyamos directamente a las familias artesanas garantizando un pago digno por su trabajo." 
+      />
+    </section>
+  </main>
+</Layout>
+
+<style>
+  .nosotros-contenedor {
+    max-width: 1000px;
+    margin: 50px auto;
+    padding: 0 20px;
+  }
+
+  .intro {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 40px auto;
+  }
+
+  .intro h1 {
+    color: #333333;
+    margin-bottom: 15px;
+  }
+
+  .intro p {
+    color: #555555;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  .lista-beneficios {
+    display: flex;
+    gap: 20px;
+  }
+
+  @media (max-width: 768px) {
+    .lista-beneficios {
+      flex-direction: column;
+    }
+  }
+</style>

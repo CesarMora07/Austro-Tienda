@@ -1,0 +1,107 @@
+---
+const { categoria, nombre, descripcion, precio, imagen, fondo = "#F3E5C8" } = Astro.props;
+---
+
+<article class="card">
+ 
+  <div class="card-imagen" style={`background-color: ${fondo};`}>
+    <img src={imagen} alt={nombre} />
+  </div>
+
+    <div class="card-info">
+    <span class="badge">{categoria}</span>
+    <h3>{nombre}</h3>
+    <p class="descripcion">{descripcion}</p>
+
+    <div class="card-pie">
+      <span class="precio">${precio.toFixed(2)}</span>
+      <button class="btn-agregar" type="button">Agregar</button>
+    </div>
+  </div>
+</article>
+
+<style>
+  .card {
+    background-color: #ffffff;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #f0e6d8;
+  }
+
+  .card-imagen {
+    height: 190px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+  }
+
+  .card-imagen img {
+    max-height: 140px;
+    max-width: 100%;
+    object-fit: contain;
+  }
+
+  .card-info {
+    padding: 18px 20px 20px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .badge {
+    align-self: flex-start;
+    background-color: #F7E8D0;
+    color: #9C6635;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 4px 10px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+  }
+
+  .card-info h3 {
+    margin: 0 0 8px 0;
+    font-size: 18px;
+    color: #2C2C2C;
+  }
+
+  .descripcion {
+    margin: 0 0 20px 0;
+    font-size: 14px;
+    color: #666666;
+    line-height: 1.4;
+    flex: 1;
+  }
+
+  .card-pie {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+  }
+
+  .precio {
+    font-size: 20px;
+    font-weight: bold;
+    color: #B84A27;
+  }
+
+  .btn-agregar {
+    background-color: #B84A27;
+    color: white;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  .btn-agregar:hover {
+    background-color: #9A3B1D;
+  }
+</style>

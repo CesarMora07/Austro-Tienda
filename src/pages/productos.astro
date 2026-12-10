@@ -1,0 +1,158 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ProductCard from '../components/ProductCard.astro';
+import { productos } from '../data/productos.js';
+
+const idsInicio = [1, 2, 3, 4, 5, 6, 20, 21, 22];
+const pantalla2 = productos.filter(item => !idsInicio.includes(item.id));
+
+const categorias = [
+  "Textiles",
+  "Accesorios",
+  "Joyería",
+  "Cerámica",
+  "Gastronomía"
+];
+
+function crearSlug(texto) {
+  return texto
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
+}
+---
+
+<Layout>
+  <main class="contenedor">
+    <h1 class="titulo-pagina">Nuestros Productos</h1>
+
+    <aside class="barra-lateral">
+      <h2>Categorías</h2>
+      <ul>
+        {categorias.map((cat) => (
+          <li>
+            <a href={`#${crearSlug(cat)}`}>{cat}</a>
+          </li>
+        ))}
+      </ul>
+    </aside>
+
+    <div class="zona-categorias">
+      {categorias.map((cat) => (
+        <section id={crearSlug(cat)} class="bloque-categoria">
+          <h2>{cat}</h2>
+          <div class="grid-productos">
+            {pantalla2
+              .filter(item => item.categoria === cat)
+              .map((item) => (
+                <ProductCard
+                  categoria={item.categoria}
+                  nombre={item.nombre}
+                  descripcion={item.descripcion}
+                  precio={item.precio}
+                  imagen={item.imagen}
+                  fondo={item.fondo}
+                />
+              ))}
+          </div>
+        </section>
+      ))}
+    </div>
+  </main>
+</Layout>
+
+<style>
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .contenedor {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 230px 1fr;
+    grid-template-areas:
+      "titulo titulo"
+      "lateral productos";
+    gap: 24px;
+    align-items: start;
+  }
+
+  .titulo-pagina {
+    grid-area: titulo;
+    color: #333;
+    margin: 0;
+  }
+
+  .barra-lateral {
+    grid-area: lateral;
+    background-color: #f9f5f0;
+    padding: 18px;
+    border-radius: 10px;
+  }
+
+  .barra-lateral h2 {
+    margin-top: 0;
+    margin-bottom: 12px;
+    font-size: 1.1rem;
+    color: #333;
+  }
+
+  .barra-lateral ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .barra-lateral li {
+    margin-bottom: 8px;
+  }
+
+  .barra-lateral a {
+    text-decoration: none;
+    color: #444;
+    display: block;
+    padding: 6px 8px;
+    border-radius: 6px;
+  }
+
+  .barra-lateral a:hover {
+    background-color: #ece3d8;
+  }
+
+  .zona-categorias {
+    grid-area: productos;
+  }
+
+  .bloque-categoria {
+    margin-bottom: 36px;
+    scroll-margin-top: 80px;
+  }
+
+  .bloque-categoria h2 {
+    margin-top: 0;
+    margin-bottom: 16px;
+    color: #333;
+  }
+
+  .grid-productos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  @media (max-width: 768px) {
+    .contenedor {
+      grid-template-columns: 1fr;
+      grid-template-areas:
+        "titulo"
+        "lateral"
+        "productos";
+    }
+
+    .grid-productos {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

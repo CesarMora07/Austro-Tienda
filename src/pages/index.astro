@@ -1,15 +1,18 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import ProductCard from '../components/ProductCard.astro';
+import  Artesanos  from '../components/Artesanos.astro';
 import { productos } from '../data/productos.js';
+import { talleres } from '../data/talleres';
+const inicio = productos.filter(item => item.id === 1 || item.id === 2 || item.id === 3 || item.id === 4 || item.id === 5 || item.id === 6 || item.id === 20 || item.id === 22 || item.id === 23)
 ---
 
 <Layout>
 	<main class="contenedor">
-    <h1>Nuestros Productos</h1>
+    <h1>Productos Destacados</h1>
 
     <section class="grid-productos">
-      {productos.map((item) => (
+      {inicio.map((item) => (
         <ProductCard 
           categoria={item.categoria}
           nombre={item.nombre}
@@ -20,6 +23,20 @@ import { productos } from '../data/productos.js';
         />
       ))}
     </section>
+
+    <h2>Talleres</h2>
+
+    <section class="grid-productos">
+      {talleres.map((item) => (
+        <Artesanos
+          imagen={item.imagen}
+          nombre={item.nombre}
+          ciudad={item.ciudad}
+          especialidad={item.especialidad}
+        />
+      ))}
+    </section>
+    
   </main>
 </Layout>
 
@@ -31,6 +48,15 @@ import { productos } from '../data/productos.js';
   }
 
   h1 {
+    display: flex;
+    justify-content: center;
+    color: #e9cd31;
+    margin-bottom: 25px;
+  }
+
+  h2 {
+    display: flex;
+    justify-content: center;
     color: #333;
     margin-bottom: 25px;
   }
@@ -41,7 +67,7 @@ import { productos } from '../data/productos.js';
     gap: 24px;
   }
 
-  /* Para que en celular se vea de 1 columna */
+  
   @media (max-width: 768px) {
     .grid-productos {
       grid-template-columns: 1fr;

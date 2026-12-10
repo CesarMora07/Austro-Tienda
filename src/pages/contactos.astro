@@ -1,0 +1,179 @@
+---
+import Layout from "../layouts/Layout.astro"
+---
+
+<Layout>
+  <div class="contenedor-contacto">
+    <main class="principal">
+      <section class="caja-seccion escribenos">
+        <h2>Escríbenos</h2>
+        <p>Envíanos un mensaje y te respondemos pronto</p>
+        <a 
+          href="https://wa.me/939770192" 
+          target="_blank" 
+          class="boton-whatsapp"
+        >
+          Escribir por WhatsApp
+        </a>
+      </section>
+
+      <section class="caja-seccion faq">
+        <h2>Preguntas frecuentes</h2>
+
+        <div class="pregunta-principal">
+          <h3>¿Hacen envíos a todo el país?</h3>
+          <p>Sí, enviamos artesanías a todo el Ecuador mediante transporte seguro.</p>
+        </div>
+
+        <div class="pregunta-extra">
+          <h3>¿Cuánto tarda en llegar un pedido?</h3>
+          <p>Entre 2 y 4 días hábiles según la ciudad de destino.</p>
+        </div>
+
+        <div class="pregunta-extra">
+          <h3>¿Los productos son 100% hechos a mano?</h3>
+          <p>Sí, trabajamos directamente con talleres artesanales de Cuenca, Gualaceo, Chordeleg y Sígsig.</p>
+        </div>
+      </section>
+    </main>
+
+    <aside class="barra-lateral">
+      <div class="bloque-info">
+        <h3>Horario</h3>
+        <p>Lunes a Sábado</p>
+        <p>09:00 - 18:00</p>
+      </div>
+
+      <div class="bloque-info">
+        <h3>Ubicación</h3>
+        <p>Centro Histórico, Cuenca</p>
+        <p>Azuay, Ecuador</p>
+      </div>
+
+      <div class="bloque-info">
+        <h3>Redes sociales</h3>
+        <p>Instagram: @tienda.austro</p>
+        <p>Facebook: Tienda Austro</p>
+        <p>WhatsApp: 0939770192</p>
+      </div>
+    </aside>
+  </div>
+</Layout>
+
+<style>
+  .contenedor-contacto {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    grid-template-areas: "principal lateral";
+    gap: 24px;
+    align-items: start;
+  }
+
+  .principal {
+    grid-area: principal;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .barra-lateral {
+    grid-area: lateral;
+    background-color: #f9f5f0;
+    border: 1px solid #ead8c3;
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .caja-seccion {
+    background-color: #ffffff;
+    border: 1px solid #e5e5e5;
+    border-radius: 12px;
+    padding: 24px;
+  }
+
+  .caja-seccion h2 {
+    margin-top: 0;
+    margin-bottom: 12px;
+    color: #2b2623;
+  }
+
+  .escribenos {
+    text-align: center;
+  }
+
+  .escribenos p {
+    color: #555;
+    margin-bottom: 18px;
+  }
+
+  .boton-whatsapp {
+    display: inline-block;
+    background-color: #25d366;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 12px 22px;
+    border-radius: 8px;
+  }
+
+  .boton-whatsapp:hover {
+    background-color: #1ebe5d;
+  }
+
+  .pregunta-principal {
+    padding: 12px 0;
+  }
+
+  .pregunta-extra {
+    border-top: 1px solid #eee;
+    padding: 12px 0;
+  }
+
+  .pregunta-principal h3,
+  .pregunta-extra h3 {
+    margin: 0 0 6px 0;
+    font-size: 1rem;
+    color: #2b2623;
+  }
+
+  .pregunta-principal p,
+  .pregunta-extra p {
+    margin: 0;
+    color: #555;
+    font-size: 0.95rem;
+  }
+
+  .bloque-info {
+    background-color: #f1e8dc;
+    padding: 16px;
+    border-radius: 8px;
+  }
+
+  .bloque-info h3 {
+    margin: 0 0 8px 0;
+    font-size: 1.05rem;
+    color: #2b2623;
+  }
+
+  .bloque-info p {
+    margin: 4px 0;
+    color: #4a403a;
+    font-size: 0.95rem;
+  }
+
+  @media (max-width: 768px) {
+    .contenedor-contacto {
+      grid-template-columns: 1fr;
+      grid-template-areas:
+        "principal"
+        "lateral";
+    }
+  }
+</style>
+</Layout>

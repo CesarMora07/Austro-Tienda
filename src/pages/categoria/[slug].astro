@@ -1,0 +1,133 @@
+---
+import ProductCard from "../../components/ProductCard.astro";
+import { productos, categoria } from "../../data/productos";
+import Layout from "../../layouts/Layout.astro";
+
+export function getStaticPaths() {
+  return categoria.map((cat) => ({
+    params: { slug: cat.slug },
+    props: { nombreCategoria: cat.nombre },
+  }));
+}
+
+const { slug } = Astro.params;
+const { nombreCategoria } = Astro.props;
+
+const productosFiltrados = productos.filter(
+  (item) => item.categoriaSlug === slug
+);
+---
+
+<Layout>
+  <main class="contenedor">
+    <header class="cabecera-categoria">
+      <h1 class="titulo-pagina">{nombreCategoria}</h1>
+      <span class="contador">
+        {productosFiltrados.length}{" "}
+        {productosFiltrados.length === 1 ? "producto" : "productos"}
+      </span>
+    </header>
+
+    <aside class="barra-lateral">
+      <a href="/productos" class="volver-categorias">
+        ← Volver a categorías
+      </a>
+    </aside>
+
+    <div class="zona-productos">
+      <div class="grid-productos">
+        {productosFiltrados.map((item) => (
+          <ProductCard
+            id={item.id}
+            categoria={item.categoria}
+            nombre={item.nombre}
+            descripcion={item.descripcion}
+            precio={item.precio}
+            imagen={item.imagen}
+            fondo={item.fondo}
+          />
+        ))}
+      </div>
+    </div>
+  </main>
+</Layout>
+
+<style>
+  .contenedor {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 230px 1fr;
+    grid-template-areas:
+      "titulo titulo"
+      "lateral productos";
+    gap: 24px;
+    align-items: start;
+  }
+
+  .cabecera-categoria {
+    grid-area: titulo;
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+  }
+
+  .titulo-pagina {
+    color: #333;
+    margin: 0;
+  }
+
+  .contador {
+    color: #666;
+    font-size: 0.95rem;
+  }
+
+  .barra-lateral {
+    grid-area: lateral;
+    background-color: #f9f5f0;
+    padding: 18px;
+    border-radius: 10px;
+  }
+
+  .volver-categorias {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    color: #333;
+    font-weight: 600;
+    padding: 6px 8px;
+    border-radius: 6px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .volver-categorias:hover {
+    background-color: #ece3d8;
+  }
+
+  .zona-productos {
+    grid-area: productos;
+  }
+
+  .grid-productos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  @media (max-width: 768px) {
+    .contenedor {
+      grid-template-columns: 1fr;
+      grid-template-areas:
+        "titulo"
+        "lateral"
+        "productos";
+    }
+
+    .grid-productos {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

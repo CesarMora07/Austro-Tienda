@@ -1,19 +1,26 @@
+---
+import { menuPrincipal,esActivo } from "../data/navegacion";
+
+const rutaActual = Astro.url.pathname;
+---
 <header class="mi-header">
   
   <div class="logo">
     <a href="/">Austro Tienda</a>
   </div>
   
-  
   <nav>
     <ul class="menu">
-
-      <li><a href="/">Inicio</a></li>
-      
-      <li> <a href="/productos">Productos</a> </li>
-
-      <li> <a href="/contactos">Contactos</a> </li>
-
+      {menuPrincipal.map((item) => (
+        <li>
+          <a
+            href={item.href}
+            class:list={[{ activo: esActivo(item.href, rutaActual) }]}
+          >
+            {item.texto}
+          </a>
+        </li>
+      ))}
     </ul>
   </nav>
 </header>
@@ -53,4 +60,17 @@
   color: black;
 }
 
+.menu li a {
+  cursor: pointer;
+  text-decoration: none;
+  color: black;
+  padding: 6px 12px;
+  border-radius: 6px;
+}
+
+.menu li a.activo {
+  background-color: #333333;
+  color: #FCE4C8;
+  font-weight: bold;
+}
 </style>

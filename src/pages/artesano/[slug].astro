@@ -1,0 +1,104 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Migas from "../../components/Migas.astro";
+import { talleres } from "../../data/talleres";
+
+export function getStaticPaths() {
+  return talleres.map((item) => ({
+    params: { slug: item.especialidadSlug },
+    props: { taller: item },
+  }));
+}
+
+const { taller } = Astro.props;
+---
+
+<Layout>
+  <main class="contenedor">
+    <Migas
+      pasos={[
+        { texto: "Inicio", href: "/" },
+        { texto: taller.nombre },
+      ]}
+    />
+
+    <article class="tarjeta-taller">
+      <div class="caja-imagen">
+        <img src={taller.imagen} alt={taller.nombre} />
+      </div>
+
+      <div class="info">
+        <span class="ciudad">{taller.ciudad}</span>
+        <h1>{taller.nombre}</h1>
+        <p><strong>Especialidad:</strong> {taller.especialidad}</p>
+  <p><strong>Horario:</strong> {taller.horario}</p>
+  <p><strong>Dirección:</strong> {taller.direccion}</p>
+  <p><strong>Teléfono:</strong> {taller.telefono}</p>
+
+        <a href="/" class="btn-volver">← Volver al inicio</a>
+      </div>
+    </article>
+  </main>
+  
+</Layout>
+
+<style>
+  .contenedor {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 20px;
+  }
+
+  .tarjeta-taller {
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    gap: 24px;
+    background-color: white;
+    padding: 24px;
+    border-radius: 12px;
+    border: 1px solid #e6d5b8;
+    margin-top: 20px;
+  }
+
+  .caja-imagen img {
+    width: 100%;
+    border-radius: 8px;
+    object-fit: cover;
+  }
+
+  .ciudad {
+    display: inline-block;
+    background-color: #fce4c8;
+    color: #7c3a1d;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: bold;
+  }
+
+  .info h1 {
+    margin: 12px 0;
+    color: #333;
+  }
+
+  .info p {
+    color: #444;
+    font-size: 16px;
+    margin-bottom: 20px;
+  }
+
+  .btn-volver {
+    display: inline-block;
+    background-color: #333;
+    color: #fce4c8;
+    padding: 8px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+  }
+
+  @media (max-width: 768px) {
+    .tarjeta-taller {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

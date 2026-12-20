@@ -1,0 +1,194 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Migas from "../../components/Migas.astro";
+import { productos } from "../../data/productos";
+
+export function getStaticPaths() {
+  return productos.map((producto) => {
+
+    const mismaCategoria = productos.filter(
+      (p) => p.categoriaSlug === producto.categoriaSlug
+    );
+
+  
+    let posicion = 0;
+    for (let i = 0; i < mismaCategoria.length; i++) {
+      if (mismaCategoria[i].id === producto.id) {
+        posicion = i;
+      }
+    }
+
+    return {
+      params: { id: String(producto.id) },
+      props: {
+        producto,
+        anterior: mismaCategoria[posicion - 1] ?? null,
+        siguiente: mismaCategoria[posicion + 1] ?? null,
+        relacionados: mismaCategoria.filter((p) => p.id !== producto.id),
+      },
+    };
+  });
+}
+
+const { producto, anterior, siguiente, relacionados } = Astro.props;
+---
+
+<Layout>
+  <main class="contenedor-detalle">
+    <Migas
+  pasos={[
+    { texto: "Inicio", href: "/" },
+    { texto: "Productos", href: "/productos" },
+    { texto: producto.categoria, href: `/categoria/${producto.categoriaSlug}` },
+    { texto: producto.nombre },
+  ]}
+/>
+
+    <article class="detalle-producto">
+      <div class="caja-imagen" style={`background-color: ${producto.fondo};`}>
+        <img
+          src={producto.imagen}
+          alt={producto.nombre}
+          class="imagen-detalle"
+        />
+      </div>
+
+      <div class="info">
+        <span class="badge">{producto.categoria}</span>
+        <h1>{producto.nombre}</h1>
+        <p class="precio">${producto.precio.toFixed(2)}</p>
+        <p class="descripcion">{producto.descripcion}</p>
+
+        {relacionados.length > 0 && (
+          <div class="relacionados">
+            <h3>Más en {producto.categoria}:</h3>
+            <ul>
+              {relacionados.map((rel) => (
+                <li>
+                  <a href={`/producto/${rel.id}`}>{rel.nombre}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
+    </article>
+
+    <nav class="secuencial">
+      {anterior ? (
+        <a href={`/producto/${anterior.id}`} class="btn-seq">
+          ← Anterior: {anterior.nombre}
+        </a>
+      ) : (
+        <span></span>
+      )}
+
+      {siguiente && (
+        <a href={`/producto/${siguiente.id}`} class="btn-seq">
+          Siguiente: {siguiente.nombre} →
+        </a>
+      )}
+    </nav>
+  </main>
+</Layout>
+
+<style>
+  .contenedor-detalle {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 20px;
+  }
+
+  .detalle-producto {
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    gap: 2rem;
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    border: 1px solid #e6d5b8;
+    margin-top: 1.2rem;
+  }
+
+  .caja-imagen {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    border-radius: 10px;
+  }
+
+  .imagen-detalle {
+    width: 100%;
+    max-height: 280px;
+    object-fit: contain;
+    border-radius: 8px;
+  }
+
+  .badge {
+    display: inline-block;
+    background: #fce4c8;
+    color: #7c3a1d;
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    font-weight: bold;
+    font-size: 0.85rem;
+  }
+
+  .info h1 {
+    margin: 0.8rem 0 0.4rem 0;
+    font-size: 2rem;
+    color: #333;
+  }
+
+  .precio {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #b84a27;
+    margin: 0.5rem 0 1.2rem 0;
+  }
+
+  .descripcion {
+    line-height: 1.6;
+    font-size: 1.05rem;
+    color: #444;
+  }
+
+  .relacionados {
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid #e5e7eb;
+  }
+
+  .relacionados a {
+    color: #b84a27;
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .secuencial {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 2rem;
+    gap: 1rem;
+  }
+
+  .btn-seq {
+    background: #333333;
+    color: #fce4c8;
+    padding: 0.7rem 1.2rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  @media (max-width: 768px) {
+    .detalle-producto {
+      grid-template-columns: 1fr;
+    }
+
+    .secuencial {
+      flex-direction: column;
+    }
+  }
+</style>

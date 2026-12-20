@@ -1,23 +1,31 @@
 ---
-const { imagen, nombre, ciudad, especialidad } = Astro.props;
+const { imagen, nombre, ciudad, especialidad, especialidadSlug } = Astro.props;
 ---
 
-<article class="tarjeta-artesano">
+<a href={`/artesano/${especialidadSlug}`} class="tarjeta-artesano">
   <img src={imagen} alt={nombre} />
   <div class="info">
     <h3>{nombre}</h3>
     <p class="ciudad">{ciudad}</p>
     <p class="especialidad">{especialidad}</p>
   </div>
-</article>
+</a>
 
 <style>
   .tarjeta-artesano {
+    display: block; /
+    text-decoration: none; /
     background-color: #ffffff;
     border: 1px solid #ead8c3;
     border-radius: 12px;
     overflow: hidden;
     text-align: left;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .tarjeta-artesano:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
   }
 
   .tarjeta-artesano img {

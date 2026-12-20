@@ -1,19 +1,22 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import ProductCard from '../components/ProductCard.astro';
-import  Artesanos  from '../components/Artesanos.astro';
-import { productos } from '../data/productos.js';
+import Artesanos from '../components/Artesanos.astro';
+import { productos } from '../data/productos.ts';
 import { talleres } from '../data/talleres';
-const inicio = productos.filter(item => item.id === 1 || item.id === 2 || item.id === 3 || item.id === 4 || item.id === 5 || item.id === 6 || item.id === 20 || item.id === 22 || item.id === 23)
+
+const inicio = productos.slice (0,6)
+  
 ---
 
 <Layout>
-	<main class="contenedor">
+  <main class="contenedor">
     <h1>Productos Destacados</h1>
 
     <section class="grid-productos">
       {inicio.map((item) => (
-        <ProductCard 
+        <ProductCard
+          id={item.id}
           categoria={item.categoria}
           nombre={item.nombre}
           descripcion={item.descripcion}
@@ -29,14 +32,15 @@ const inicio = productos.filter(item => item.id === 1 || item.id === 2 || item.i
     <section class="grid-productos">
       {talleres.map((item) => (
         <Artesanos
+          id={item.id}
           imagen={item.imagen}
           nombre={item.nombre}
           ciudad={item.ciudad}
           especialidad={item.especialidad}
+          especialidadSlug={item.especialidadSlug}
         />
       ))}
     </section>
-    
   </main>
 </Layout>
 
@@ -67,12 +71,9 @@ const inicio = productos.filter(item => item.id === 1 || item.id === 2 || item.i
     gap: 24px;
   }
 
-  
   @media (max-width: 768px) {
     .grid-productos {
       grid-template-columns: 1fr;
     }
   }
 </style>
-
-</Layout>

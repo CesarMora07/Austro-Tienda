@@ -1,51 +1,47 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import ProductCard from '../components/ProductCard.astro';
-import { productos } from '../data/productos.js';
+import { productos, categoriasMenu } from '../data/productos';
+import Migas from '../components/Migas.astro';
 
-const idsInicio = [1, 2, 3, 4, 5, 6, 20, 21, 22];
-const pantalla2 = productos.filter(item => !idsInicio.includes(item.id));
-
-const categorias = [
-  "Textiles",
-  "Accesorios",
-  "Joyería",
-  "Cerámica",
-  "Gastronomía"
-];
-
-function crearSlug(texto) {
-  return texto
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "");
-}
 ---
 
 <Layout>
   <main class="contenedor">
     <h1 class="titulo-pagina">Nuestros Productos</h1>
-
+    <div class="migas">
+      <Migas pasos={[{ texto: "Inicio", href: "/" }, { texto: "Productos" }]} />
+    </div>
+    
     <aside class="barra-lateral">
       <h2>Categorías</h2>
+      
       <ul>
-        {categorias.map((cat) => (
+        <li>
+          <a href="/productos" class="activo">
+            Todos los productos
+          </a>
+        </li>
+        {categoriasMenu.map((cat) => (
           <li>
-            <a href={`#${crearSlug(cat)}`}>{cat}</a>
+            <a href={`/categoria/${cat.slug}`}>
+              {cat.nombre}
+            </a>
           </li>
         ))}
       </ul>
     </aside>
 
     <div class="zona-categorias">
-      {categorias.map((cat) => (
-        <section id={crearSlug(cat)} class="bloque-categoria">
-          <h2>{cat}</h2>
+      {categoriasMenu.map((cat) => (
+        <section id={cat.slug} class="bloque-categoria">
+          <h2>{cat.nombre}</h2>
           <div class="grid-productos">
-            {pantalla2
-              .filter(item => item.categoria === cat)
+            {productos
+              .filter((item) => item.categoriaSlug === cat.slug)
               .map((item) => (
                 <ProductCard
+                  id={item.id}
                   categoria={item.categoria}
                   nombre={item.nombre}
                   descripcion={item.descripcion}
@@ -74,6 +70,7 @@ function crearSlug(texto) {
     grid-template-columns: 230px 1fr;
     grid-template-areas:
       "titulo titulo"
+      "migas migas"
       "lateral productos";
     gap: 24px;
     align-items: start;
@@ -83,6 +80,10 @@ function crearSlug(texto) {
     grid-area: titulo;
     color: #333;
     margin: 0;
+  }
+
+  .migas {
+    grid-area: migas;
   }
 
   .barra-lateral {
@@ -147,6 +148,7 @@ function crearSlug(texto) {
       grid-template-columns: 1fr;
       grid-template-areas:
         "titulo"
+        "migas"
         "lateral"
         "productos";
     }

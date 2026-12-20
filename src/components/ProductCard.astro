@@ -1,16 +1,27 @@
 ---
-const { categoria, nombre, descripcion, precio, imagen, fondo = "#F3E5C8" } = Astro.props;
+const { id, categoria, nombre, descripcion, precio, imagen, fondo = "#F3E5C8" } = Astro.props;
 ---
 
 <article class="card">
- 
-  <div class="card-imagen" style={`background-color: ${fondo};`}>
-    <img src={imagen} alt={nombre} />
-  </div>
+  {id ? (
+    <a href={`/producto/${id}`} class="card-imagen" style={`background-color: ${fondo};`}>
+      <img src={imagen} alt={nombre} />
+    </a>
+  ) : (
+    <div class="card-imagen" style={`background-color: ${fondo};`}>
+      <img src={imagen} alt={nombre} />
+    </div>
+  )}
 
-    <div class="card-info">
+  <div class="card-info">
     <span class="badge">{categoria}</span>
-    <h3>{nombre}</h3>
+    <h3>
+      {id ? (
+        <a href={`/producto/${id}`} class="titulo-link">{nombre}</a>
+      ) : (
+        nombre
+      )}
+    </h3>
     <p class="descripcion">{descripcion}</p>
 
     <div class="card-pie">
@@ -29,6 +40,12 @@ const { categoria, nombre, descripcion, precio, imagen, fondo = "#F3E5C8" } = As
     display: flex;
     flex-direction: column;
     border: 1px solid #f0e6d8;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
   }
 
   .card-imagen {
@@ -37,6 +54,8 @@ const { categoria, nombre, descripcion, precio, imagen, fondo = "#F3E5C8" } = As
     justify-content: center;
     align-items: center;
     padding: 20px;
+    text-decoration: none;
+    cursor: pointer;
   }
 
   .card-imagen img {
@@ -67,6 +86,16 @@ const { categoria, nombre, descripcion, precio, imagen, fondo = "#F3E5C8" } = As
     margin: 0 0 8px 0;
     font-size: 18px;
     color: #2C2C2C;
+  }
+
+  .titulo-link {
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .titulo-link:hover {
+    color: #B84A27;
   }
 
   .descripcion {

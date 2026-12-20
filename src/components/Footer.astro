@@ -1,3 +1,8 @@
+---
+import { categoria } from "../data/productos";
+import { menuPrincipal } from "../data/navegacion";
+
+---
 <footer class="mi-footer">
     <div class="info-tienda">
     <p>Productos 100% artesanales</p>
@@ -6,6 +11,28 @@
   </div>
 
   
+  <div class="info-tienda">
+      <h4>Navegación</h4>
+            <ul>
+                {menuPrincipal.map((item) => (
+                    <li>
+                        <a href={item.href}>{item.texto}</a>
+                    </li>
+                ))}
+            </ul>
+    </div>
+
+    <div class="info-tienda">
+    <h4>Categorías</h4>
+            <ul>
+                {categoria.map((cat) => (
+                    <li>
+                        <a href={`/categoria/${cat.slug}`}>{cat.nombre}</a>
+                    </li>
+                ))}
+            </ul>
+    </div>
+  
   <div class="creditos">
     <p>&copy; 2026 Austro Tienda. Todos los derechos reservados.</p>
   </div>
@@ -13,30 +40,54 @@
 
 <style>
   .mi-footer {
-    background-color: #FCE4C8; border-top: 2px solid #E6D5B8;
+    background-color: #FCE4C8;
+    border-top: 2px solid #E6D5B8;
     padding: 25px 30px;
     text-align: center;
     color: #333333;
-    margin-top: 40px; 
+    margin-top: 40px;
   }
 
   .info-tienda {
     display: flex;
     justify-content: center;
     align-items: center;
+    flex-wrap: wrap;
     gap: 15px;
     font-size: 16px;
     font-weight: bold;
     margin-bottom: 12px;
   }
 
-  .info-tienda p {
+  .info-tienda p,
+  .info-tienda h4 {
     margin: 0;
   }
 
-  .info-tienda p a {
+  .info-tienda ul {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
 
+  .info-tienda a {
+    color: #333333;
     text-decoration: none;
+    font-weight: normal;
+  }
+
+  .info-tienda a:hover {
+    color: #B84A27;
+    text-decoration: underline;
+  }
+
+  .creditos {
+    margin-top: 15px;
   }
 
   .creditos p {
